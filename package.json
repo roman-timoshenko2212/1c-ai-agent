@@ -3,20 +3,37 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24.14.0"
+    "node": ">=24.18.0"
   },
   "dependencies": {
-    "ajv": "^8.20.0"
+    "@1c-odata/metadata": "0.13.0",
+    "@deepseek-ai/dsh": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-sdk-client": "0.2.2-rc.5",
+    "@fastify/cookie": "11.1.5",
+    "@fontsource-variable/inter": "5.3.0",
+    "ajv": "^8.20.0",
+    "decimal.js": "10.6.0",
+    "deep-chat": "2.5.1",
+    "fast-xml-parser": "5.12.1",
+    "fastify": "5.12.8",
+    "jose": "6.2.19",
+    "yaml": "2.9.1"
   },
   "scripts": {
+    "start": "node --env-file-if-exists=.env.local --env-file-if-exists=.env src/server/main.ts",
+    "knowledge:publish": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/publish-rules.ts",
+    "account:add": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/account.ts",
     "test": "npm run check:types && npm run check:modules && node --test \"test/*.test.ts\"",
     "check:types": "tsc --noEmit",
-    "check:modules": "depcruise --config .dependency-cruiser.cjs src",
-    "test:production": "node --test test/live/production.ts"
+    "check:modules": "depcruise --config .dependency-cruiser.cjs src web",
+    "test:production": "node --env-file-if-exists=.env.local --env-file-if-exists=.env --test test/live/production.ts",
+    "test:live-chat": "node --env-file-if-exists=.env.local --env-file-if-exists=.env --test test/live/browser.ts"
   },
   "devDependencies": {
     "@types/node": "24.13.3",
     "dependency-cruiser": "17.4.3",
+    "node": "24.18.0",
+    "playwright": "1.64.1",
     "typescript": "5.9.3"
   }
 }

@@ -29,10 +29,20 @@ module.exports = {
     {
       name: "clients-use-public-contracts",
       severity: "error",
-      from: { path: "^src/(web|crm)/" },
+      from: { path: "^(web|src/(web|crm))/" },
       to: { path: "^src/", pathNot: "^src/(contracts|web|crm)/" },
+    },
+    {
+      name: "domain-modules-independent-of-http-and-sessions", severity: "error",
+      from: { path: "^src/(agent|files|knowledge)/" },
+      to: { path: "^(web/|src/(server|chat)/)" },
+    },
+    {
+      name: "file-storage-independent-of-business-data", severity: "error",
+      from: { path: "^src/files/" }, to: { path: "^src/(agent|onec|knowledge|load)/" },
     },
   ],
   options: { doNotFollow: { path: "node_modules" }, tsPreCompilationDeps: true,
+    enhancedResolveOptions: { exportsFields: ["exports"], conditionNames: ["import", "node", "default"] },
     tsConfig: { fileName: "tsconfig.json" } },
 };

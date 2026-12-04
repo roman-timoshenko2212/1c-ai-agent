@@ -9,7 +9,7 @@ function required(name: string) {
 }
 
 test("the production publication exposes a known order only to its authorized reader", async () => {
-  const reader = createReader(required("ONEC_PUBLICATION"));
+  const reader = createReader(required("ONEC_PUBLICATION"), undefined, fetch, process.env.ONEC_TRUSTED_HTTP_ORIGIN);
   const owner = { username: required("ONEC_USER_A"), password: required("ONEC_PASSWORD_A") };
   const peer = { username: required("ONEC_USER_B"), password: required("ONEC_PASSWORD_B") };
   assert.ok(owner.username !== peer.username, "Use two different accounts");

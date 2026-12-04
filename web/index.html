@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ассистент 1С</title>
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="./app.css" />
+    <script type="module" src="./vendor/deep-chat.js"></script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main id="login" class="login-layout" hidden>
+      <div class="login-main">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Ассистент 1С
+        </div>
+        <form id="login-form" class="login-form">
+          <h1>Вход в рабочее<br />пространство</h1>
+          <p>Используйте логин и пароль от вашей базы 1С.</p>
+          <label for="username">Логин 1С</label
+          ><input id="username" name="username" autocomplete="username" required autofocus />
+          <label for="password">Пароль</label>
+          <div class="password-row">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            /><button type="button" class="eye" aria-label="Показать пароль" aria-pressed="false"></button>
+          </div>
+          <button class="primary" type="submit">Войти <span aria-hidden="true">→</span></button>
+          <div id="login-status" class="status-text" role="status"></div>
+        </form>
+        <div class="base-caption">
+          <span class="base-icon" aria-hidden="true"></span> Комплексная автоматизация 1.1
+        </div>
+      </div>
+      <aside class="login-aside">
+        <div class="aside-card">
+          <div class="question-icon" aria-hidden="true">↗</div>
+          <h2>О чём можно спросить?</h2>
+          <ul class="login-examples">
+            <li>Какие заказы покупателей созданы последними?</li>
+            <li>В какой валюте оформлен заказ?</li>
+            <li>Что входит в состав заказа?</li>
+          </ul>
+          <p>Ответы строятся по данным 1С в пределах ваших прав доступа.</p>
+        </div>
+      </aside>
+    </main>
+    <div id="workspace" class="layout" hidden>
+      <button id="shade" class="shade" aria-label="Закрыть список диалогов" hidden></button>
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Ассистент 1С
+        </div>
+        <button id="new" class="new-chat"><b aria-hidden="true">＋</b> Новый диалог</button>
+        <div class="history-heading">Диалоги</div>
+        <nav id="history" aria-label="История диалогов"></nav>
+        <div class="sidebar-foot">
+          <div class="user-avatar" id="initial"></div>
+          <div id="who"></div>
+          <button id="logout" class="icon-btn" title="Выйти" aria-label="Выйти">⇥</button>
+        </div>
+      </aside>
+      <main class="surface">
+        <header class="topbar">
+          <button id="menu" class="icon-btn menu" aria-label="Открыть список диалогов">☰</button
+          ><span id="chat-title">Новый диалог</span><span class="source"><i></i> КА 1.1</span>
+        </header>
+        <div class="chat-body">
+          <div id="empty" class="empty">
+            <div class="empty-symbol" aria-hidden="true">
+              <span class="mark"><i></i><i></i><i></i></span>
+            </div>
+            <h1>Что узнать в 1С?</h1>
+            <p>Задайте рабочий вопрос или выберите пример.</p>
+            <div class="suggestions">
+              <button data-question="Покажи три последних заказа покупателей с датами и суммами.">
+                <span>Последние заказы</span><b>↗</b>
+              </button>
+              <button data-question="Какие поля есть в документе «Заказ покупателя»?">
+                <span>Структура заказа</span><b>↗</b>
+              </button>
+              <button data-question="Покажи список моих личных заметок.">
+                <span>Мои заметки</span><b>↗</b>
+              </button>
+            </div>
+          </div>
+          <div id="chat-mount"></div>
+        </div>
+        <div id="reply-status" role="status" class="reply-status"></div>
+        <div id="retry-row" hidden><button id="retry">Повторить запрос</button></div>
+      </main>
+    </div>
+    <div id="boot" role="status">Открываем рабочее пространство…</div>
+  </body>
+</html>
