@@ -1,0 +1,15 @@
+node_modules/
+coverage/
+dist/
+.env
+.env.*
+!.env.example
+runtime/
+users/
+*.sqlite*
+*.log
+*.pem
+*.key
+*.pfx
+*.p12
+.envrc
